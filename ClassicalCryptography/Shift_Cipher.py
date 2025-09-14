@@ -1,3 +1,5 @@
+### Shift Cipher
+
 def encode(plaintext, key):
     s = ""
     for i in plaintext:
