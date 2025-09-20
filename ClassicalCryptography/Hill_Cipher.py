@@ -1,5 +1,4 @@
 ### Hill Cipher
-import pwn as a
 import numpy as np
 
 def encode(plaintext, m, key):
@@ -15,11 +14,20 @@ def encode(plaintext, m, key):
     return s
 
 def adj(m, key):
-    return key
+    A = np.zeros((m, m), dtype=int)
+    for i in range(m):
+        B = np.delete(key, i, axis=0)
+        for j in range(m):
+            x = np.linalg.det(np.delete(B, j, axis=1))
+            x = int(round(x))
+            x *= (-1) ** (i + j)
+            A[j, i] = x % 26
+    return A
 
 
 def decode(ciphertext, m, key):
-    det_inv = pow(int(np.linalg.det(key)) + 26, -1, 26)
+    det = int(round(np.linalg.det(key)))
+    det_inv = pow(det + 26, -1, 26)
     key_inv = np.dot(det_inv, adj(m, key))
     print("inv key: ")
     print(key_inv)
@@ -30,7 +38,8 @@ k = np.array([[11, 8],
               [3, 7]])
 
 if np.gcd(int(np.linalg.det(k)), 26) != 1:
-    print("nope")
+    print("The key matrix has no inverse")
+    exit(0)
 
 s = "hengapnhauvaochieuthubay"
 print("Text:   " + s)
