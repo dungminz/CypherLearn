@@ -1,4 +1,5 @@
 ### Affine Cipher
+import numpy as np
 
 def mkdic(key):
     e = ""
@@ -34,6 +35,10 @@ def decode(ciphertext, key):
 a = 5
 b = 8
 k = (a, b)
+
+if np.gcd(a, 26) != 1:
+    print("Key has no modular inverse")
+    exit(1)
 
 s = "wewillmeetatmidnight"
 print(s)
