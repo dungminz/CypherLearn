@@ -28,21 +28,36 @@ def adj(m, key):
 def decode(ciphertext, m, key):
     det = int(round(np.linalg.det(key)))
     det_inv = pow(det + 26, -1, 26)
-    key_inv = np.dot(det_inv, adj(m, key))
+    key_inv = np.dot(det_inv, adj(m, key)) % 26
     print("inv key: ")
     print(key_inv)
     return encode(ciphertext, m, key_inv)
+
+s = "hengapnhauvaochieuthubay"
+print("Text:   " + s)
 
 m = 2
 k = np.array([[11, 8],
               [3, 7]])
 
-if np.gcd(int(np.linalg.det(k)), 26) != 1:
+m = 3
+k = np.array([[3, 1, 2],
+              [6, 1, 5],
+              [7, 3, 1]])
+
+# Permutation Cipher
+# m = 6
+# k = np.array([[0, 0, 1, 0, 0, 0],
+#               [0, 0, 0, 0, 0, 1],
+#               [1, 0, 0, 0, 0, 0],
+#               [0, 0, 0, 0, 1, 0],
+#               [0, 1, 0, 0, 0, 0],
+#               [0, 0, 0, 1, 0, 0]])
+# s = "shesellsseashellsbytheseashore"
+
+if np.gcd(int(round(np.linalg.det(k))), 26) != 1:
     print("The key matrix has no inverse")
     exit(0)
-
-s = "hengapnhauvaochieuthubay"
-print("Text:   " + s)
 
 c = encode(s, m, k)
 print("Encode: " + c)
