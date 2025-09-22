@@ -9,10 +9,9 @@ def decode(ciphertext, key):
     return s
 
 k = 11
-#k = int(input())
 
 s = "wewillmeetatmidnight"
-print(s)
+print("Text:   " + s)
 
 c = encode(s, k)
 print("Encode: " + c)
