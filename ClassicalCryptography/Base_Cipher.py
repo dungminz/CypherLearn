@@ -8,13 +8,13 @@ def decode(ciphertext, key):
     s = ""
     return s
 
-k = 11
+k = 0
 
 s = "wewillmeetatmidnight"
-print("Text:   " + s)
+print("Text:  ", s)
 
 c = encode(s, k)
-print("Encode: " + c)
+print("Encode:", c)
 
 p = decode(c, k)
-print("Decode: " + p)
+print("Decode:", p)
